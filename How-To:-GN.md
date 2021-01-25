@@ -1,3 +1,19 @@
+## GN main concepts 
+
+GN is a meta build generator that generates [Ninja](https://ninja-build.org/) files. GN stands for Generate Ninja. 
+
+It exposes several concepts that drive a build.
+ 
+- `BUILD.gn`: The main build files are named `BUILD.gn`. In a GN project, there is usually one BUILD.gn file for each significant folder to build.
+- `target`: A target is something that the system can build. An executable or a static libraries are targets. A target is identified with a _path_ from the root of the project starting with `//` and pointing to the associated build file. Targets inside the `BUILD.gn` files are identified with a colon `:` and the target name. For example, the target `//libfoo/libbar:test` indicates that the target is in the BUILD.gn file at `libfoo/libbar` and is named `test`. 
+- `toolchain`: A toolchain describe the set of tools and associated invocation required to build and link source files. For examples, `cc`, `cxx` or `ld` are part of the toolchain definition. GN doesn't come with pre-baked toolchain definition. Every project must build their own.  Inspiration can be drawn pigweed's [toolchain](https://pigweed.googlesource.com/pigweed/pigweed/+/refs/heads/master/pw_toolchain/). 
+- `args`: Arguments provided to the build system are defined in the build files. 
+- `deps`: Each target can have a set of public dependencies or private dependencies identified by their target label.
+- `config`: It is possible to define a set of configuration (include directories, compiler flags, ...) and apply it to a target. These configurations can be put in `.gni` files to be reused between targets. 
+- `group`: Group several targets together in a named meta target. 
+
+
+
 ## How to define the head of a GN project
 
 Heads of GN projects are defined with a `.gn` file. When GN is run it looks at the current and parents directory to find a `.gn` files that indicates the root of the project.
@@ -5,3 +21,4 @@ Heads of GN projects are defined with a `.gn` file. When GN is run it looks at t
 That `.gn` file must contain a `buildconfig` that points to the global project build config. That build config sets the default toolchain.
 
 To get more help: `gn help dotfile`.  
+
