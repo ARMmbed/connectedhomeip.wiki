@@ -3,9 +3,15 @@
 GN is a build system from Google which is used to build Chrome, their [Fuchsia](https://fuchsia.dev/) operating system and [pigweed](https://pigweed.googlesource.com/pigweed/pigweed/), a set of embedded libraries. 
 It is the main build system used by the CHIP project. 
 
+GN is a meta build system that generates ninja (GN) files. The build itself is then handled by [ninja](https://ninja-build.org/) 
+
 ## How do I get GN ? 
 
 GN can be downloaded from its [git repository](https://gn.googlesource.com/gn/) that contains build instructions at the root. GN is automatically available if you open the CHIP project in a VSCode remote container. 
+
+## How do I generate ninja build files
+
+To generate the ninja files used to build the GN project, the command `gn gen <path-to-output>` should be used. Build files and associated output will go into the selected path. Therefore to have several build flavor of a project, use a different output path for each of them. 
 
 ## Where is GN documentation ? 
 
