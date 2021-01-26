@@ -29,6 +29,10 @@ Note that if any gn build file is modified, ninja files are automatically update
 
 Build targets can be listed with the command `gn ls <path-to-output>`.
 
+## How do I list arguments of my build ? 
+
+Build arguments are described in the build files, they often assigned to default values. To list all the arguments available for a build, use the following command: `gn args --list <path-to-output>`. The commands prints the name of build arguments, their description and their value for this output path. 
+
 ## What are GN main concepts ?
 
 GN is a meta build generator that generates [Ninja](https://ninja-build.org/) files. GN stands for Generate Ninja. 
