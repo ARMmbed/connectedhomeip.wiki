@@ -86,9 +86,9 @@ Simple example:
     }
 A source set is a collection of sources that get compiled but are not linked to produce any kind of library. Instead, the resulting object files are implicitly added to the linker line of all targets that depend on the source set. More details: [GN source set](https://gn.googlesource.com/gn/+/master/docs/reference.md#func_source_set)
 
-Static library details: [GN static library](https://gn.googlesource.com/gn/+/master/docs/reference.md#func_static_library)
+Static library details: [GN static library](https://gn.googlesource.com/gn/+/master/docs/reference.md#func_static_library) or `gn help static_library`
 
-Shared library details: [GN shared library](https://gn.googlesource.com/gn/+/master/docs/reference.md#func_shared_library)
+Shared library details: [GN shared library](https://gn.googlesource.com/gn/+/master/docs/reference.md#func_shared_library) or `gn help shared_library`
 
 ## How do I inspect or debug the GN environment?
 
