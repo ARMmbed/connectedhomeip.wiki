@@ -90,6 +90,28 @@ Static library details: [GN static library](https://gn.googlesource.com/gn/+/mas
 
 Shared library details: [GN shared library](https://gn.googlesource.com/gn/+/master/docs/reference.md#func_shared_library) or `gn help shared_library`
 
+## How to create an executable target ? 
+
+Executables are defined using the builtin target `executable`. The built in target accept compile and link flags, define, include dirs and dependency. The full list of variable is available by executing `gn help executable`. 
+
+<details>
+<summary>Executable example</summary>
+
+```gn
+executable("hello") {
+  # list of source files 
+  sources = [ "hello.cc" ]
+  # depends on the hello_shared and hello_static target
+  deps = [
+    ":hello_shared",
+    ":hello_static",
+  ]
+}
+```
+
+</details>
+
+
 ## How do I inspect or debug the GN environment?
 
 Use the verbose flag `-v` to follow the GN as it generates ninja files, `gn gen <out_dir> -v`.
