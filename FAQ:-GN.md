@@ -57,3 +57,29 @@ That `.gn` file must contain a `buildconfig` that points to the global project b
 
 To get more help: `gn help dotfile`.  
 
+## How to build a library
+GN support built-in targets such as:
+* executable, shared_library, static_library
+* loadable_module - like a shared library but loaded at runtime
+* source_set - compiles source files with no intermediate library
+
+Therefore, if you want to build your code as a library, you just need to create a specific target with all dependencies.
+
+Simple example:
+
+    static_library(“base”) {
+      sources = [
+        “a.cc”,    
+        “b.cc”,
+      ] 
+
+      deps = [
+        “//fancypants”,
+        “//foo/bar:baz”,
+      ]
+    }
+A source set is a collection of sources that get compiled but are not linked to produce any kind of library. Instead, the resulting object files are implicitly added to the linker line of all targets that depend on the source set. More details: [GN source set](https://gn.googlesource.com/gn/+/master/docs/reference.md#func_source_set)
+
+Static library details: [GN static library](https://gn.googlesource.com/gn/+/master/docs/reference.md#func_static_library)
+
+Shared library details: [GN shared library](https://gn.googlesource.com/gn/+/master/docs/reference.md#func_shared_library)
