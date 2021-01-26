@@ -1,3 +1,9 @@
+## What is GN ?
+
+GN is a build system from Google which is used to build Chrome, their [Fuchsia](https://fuchsia.dev/) operating system and [pigweed](https://pigweed.googlesource.com/pigweed/pigweed/), a set of embedded libraries. 
+It is the main build system used by the CHIP project. 
+
+
 ## What are GN main concepts ?
 
 GN is a meta build generator that generates [Ninja](https://ninja-build.org/) files. GN stands for Generate Ninja. 
