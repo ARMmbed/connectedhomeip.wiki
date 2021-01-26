@@ -7,6 +7,13 @@ It is the main build system used by the CHIP project.
 
 GN can be downloaded from its [git repository](https://gn.googlesource.com/gn/) that contains build instructions at the root. GN is automatically available if you open the CHIP project in a VSCode remote container. 
 
+## Where is GN documentation ? 
+
+The GN repository contains various documents in its [docs](https://gn.googlesource.com/gn/+/refs/heads/master/docs/) folder. A [quick start](https://gn.googlesource.com/gn/+/master/docs/quick_start.md) guide is available as well as an [introductory presentation](https://docs.google.com/presentation/d/15Zwb53JcncHfEwHpnG_PoIbbzQ3GQi_cpujYwbpcbZo/edit?usp=sharing) that covers all GN concepts.
+
+To get help on any topic, the command `gn help <topic>` can be used. 
+
+
 ## What are GN main concepts ?
 
 GN is a meta build generator that generates [Ninja](https://ninja-build.org/) files. GN stands for Generate Ninja. 
