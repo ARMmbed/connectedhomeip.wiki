@@ -3,7 +3,7 @@
 GN is a build system from Google which is used to build Chrome, their [Fuchsia](https://fuchsia.dev/) operating system and [pigweed](https://pigweed.googlesource.com/pigweed/pigweed/), a set of embedded libraries. 
 It is the main build system used by the CHIP project. 
 
-## How do I get GN ? 
+## How do I get GN ? 
 
 GN can be downloaded from its [git repository](https://gn.googlesource.com/gn/) that contains build instructions at the root. GN is automatically available if you open the CHIP project in a VSCode remote container. 
 
