@@ -9,6 +9,12 @@ GN is a meta build system that generates ninja (GN) files. The build itself is t
 
 GN can be downloaded from its [git repository](https://gn.googlesource.com/gn/) that contains build instructions at the root. GN is automatically available if you open the CHIP project in a VSCode remote container. 
 
+## Where is GN documentation ? 
+
+The GN repository contains various documents in its [docs](https://gn.googlesource.com/gn/+/refs/heads/master/docs/) folder. A [quick start](https://gn.googlesource.com/gn/+/master/docs/quick_start.md) guide is available as well as an [introductory presentation](https://docs.google.com/presentation/d/15Zwb53JcncHfEwHpnG_PoIbbzQ3GQi_cpujYwbpcbZo/edit?usp=sharing) that covers all GN concepts.
+
+To get help on any topic, the command `gn help <topic>` can be used. 
+
 ## How do I generate ninja build files ? 
 
 To generate the ninja files used to build the GN project, the command `gn gen <path-to-output>` should be used. Build files and associated output will go into the selected path. Therefore to have several build flavor of a project, use a different output path for each of them. 
@@ -19,12 +25,9 @@ Once ninja files have been generated, ninja is used to build the targets. It is 
 
 Note that if any gn build file is modified, ninja files are automatically updated by ninja when it is invoked. 
 
-## Where is GN documentation ? 
+## How do I list build targets ? 
 
-The GN repository contains various documents in its [docs](https://gn.googlesource.com/gn/+/refs/heads/master/docs/) folder. A [quick start](https://gn.googlesource.com/gn/+/master/docs/quick_start.md) guide is available as well as an [introductory presentation](https://docs.google.com/presentation/d/15Zwb53JcncHfEwHpnG_PoIbbzQ3GQi_cpujYwbpcbZo/edit?usp=sharing) that covers all GN concepts.
-
-To get help on any topic, the command `gn help <topic>` can be used. 
-
+Build targets can be listed with the command `gn ls <path-to-output>`.
 
 ## What are GN main concepts ?
 
