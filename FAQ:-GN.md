@@ -9,9 +9,15 @@ GN is a meta build system that generates ninja (GN) files. The build itself is t
 
 GN can be downloaded from its [git repository](https://gn.googlesource.com/gn/) that contains build instructions at the root. GN is automatically available if you open the CHIP project in a VSCode remote container. 
 
-## How do I generate ninja build files
+## How do I generate ninja build files ? 
 
 To generate the ninja files used to build the GN project, the command `gn gen <path-to-output>` should be used. Build files and associated output will go into the selected path. Therefore to have several build flavor of a project, use a different output path for each of them. 
+
+## How do I build my project ? 
+
+Once ninja files have been generated, ninja is used to build the targets. It is invoked with the command `ninja -C <path-to-output> [target-label]` where `path-to-output` is the directory containing the ninja files generated with `gn gen` and `target-label` indicates the target to build in the source path.  
+
+Note that if any gn build file is modified, ninja files are automatically updated by ninja when it is invoked. 
 
 ## Where is GN documentation ? 
 
