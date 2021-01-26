@@ -1,0 +1,1 @@
+The CHIP project is based on the GN build system. More information about GN you can find here: [GN build system](https://github.com/ARMmbed/connectedhomeip/wiki/FAQ:-GN)
