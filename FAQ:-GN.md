@@ -1,4 +1,4 @@
-## GN main concepts 
+## What are GN main concepts ?
 
 GN is a meta build generator that generates [Ninja](https://ninja-build.org/) files. GN stands for Generate Ninja. 
 
