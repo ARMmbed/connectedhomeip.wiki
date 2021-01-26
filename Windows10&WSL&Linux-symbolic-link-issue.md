@@ -21,8 +21,10 @@ You can use bash script for that:
         ln -sf "$root/${file%/*}/$link_path" "$root/$file"
     done
 
-Create a conversion script in the root CHIP project directory. Then run by passing in the argument the directory in which the conversion should be performed. Example:
-bash ScriptName.sh examples/shell/nrfconnect/
+Create a conversion script in the root CHIP project directory. Then run by passing in the argument the directory in which the conversion should be performed. 
+
+Example:
+_bash ScriptName.sh examples/shell/nrfconnect/_
 
 # Result
 All plain files with the link text from the indicated directory should be replaced with symbolic links.
