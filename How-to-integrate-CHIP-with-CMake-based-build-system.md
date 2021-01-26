@@ -22,7 +22,7 @@ In this case, the chip-module is a layer connecting two different building syste
 
 As a result of the chip-module's operation, a chip-module is created inside the application build directory (_build/modules/chip-module_).
 
-The chip-gn is a building CHIP libraries layer. It contains GN building configuration files and the main BUILD.gn. The default build arguments are set to ARM CPU, Zephyr OS and nrfconnect platform(_.gn_ and _args.gni_). In addition, depending on the application being built, other dependencies are added to the platform group(_BUILD.gn_). Also, the toolchain for this platform is defined in a _toolchain/BUILD.gn_ file.
+The chip-gn is a building CHIP libraries layer. It contains GN building configuration files and the main _BUILD.gn_. The default build arguments are set to ARM CPU, Zephyr OS and nrfconnect platform(_.gn_ and _args.gni_). In addition, depending on the application being built, other dependencies are added to the platform group(_BUILD.gn_). Also, the toolchain for this platform is defined in a _toolchain/BUILD.gn_ file.
 As a result of the chip-gn's operation, a chip library is created inside the application build directory (_build/modules/chip-module/lib/libCHIP.a_).
 
 # Summary
