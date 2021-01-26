@@ -13,7 +13,9 @@ GN can be downloaded from its [git repository](https://gn.googlesource.com/gn/) 
 
 The GN repository contains various documents in its [docs](https://gn.googlesource.com/gn/+/refs/heads/master/docs/) folder. A [quick start](https://gn.googlesource.com/gn/+/master/docs/quick_start.md) guide is available as well as an [introductory presentation](https://docs.google.com/presentation/d/15Zwb53JcncHfEwHpnG_PoIbbzQ3GQi_cpujYwbpcbZo/edit?usp=sharing) that covers all GN concepts.
 
-To get help on any topic, the command `gn help <topic>` can be used. 
+To get help on any topic, the command `gn help <topic>` can be used.
+
+Since the generic `gn help` command dumps quite a lot of info, you can simply exec an invalid command, e.g. `gn foo`, to see just the list of supported commands.
 
 ## How do I generate ninja build files ? 
 
@@ -31,7 +33,7 @@ Build targets can be listed with the command `gn ls <path-to-output>`.
 
 ## How do I list arguments of my build ? 
 
-Build arguments are described in the build files, they often assigned to default values. To list all the arguments available for a build, use the following command: `gn args --list <path-to-output>`. The commands prints the name of build arguments, their description and their value for this output path. 
+Build arguments are described in the build files, they're often assigned to default values. To list all the arguments available for a build, use the following command: `gn args --list <path-to-output>`. The commands prints the name of build arguments, their description and their value for this output path. To see only the non-default values, use: `gn args --list --overrides-only <path-to-output>`.
 
 ## What are GN main concepts ?
 
@@ -47,9 +49,7 @@ It exposes several concepts that drive a build.
 - `config`: It is possible to define a set of configuration (include directories, compiler flags, ...) and apply it to a target. These configurations can be put in `.gni` files to be reused between targets. 
 - `group`: Group several targets together in a named meta target. 
 
-
-
-## How to define the head of a GN project
+## How to define the head of a GN project?
 
 Heads of GN projects are defined with a `.gn` file. When GN is run it looks at the current and parents directory to find a `.gn` files that indicates the root of the project.
 
@@ -57,11 +57,12 @@ That `.gn` file must contain a `buildconfig` that points to the global project b
 
 To get more help: `gn help dotfile`.  
 
-## How to build a library
+## How to build a library?
+
 GN support built-in targets such as:
-* executable, shared_library, static_library
-* loadable_module - like a shared library but loaded at runtime
-* source_set - compiles source files with no intermediate library
+- executable, shared_library, static_library
+- loadable_module - like a shared library but loaded at runtime
+- source_set - compiles source files with no intermediate library
 
 Therefore, if you want to build your code as a library, you just need to create a specific target with all dependencies.
 
@@ -83,3 +84,135 @@ A source set is a collection of sources that get compiled but are not linked to 
 Static library details: [GN static library](https://gn.googlesource.com/gn/+/master/docs/reference.md#func_static_library)
 
 Shared library details: [GN shared library](https://gn.googlesource.com/gn/+/master/docs/reference.md#func_shared_library)
+
+## How do I inspect or debug the GN environment?
+
+Use the verbose flag `-v` to follow the GN as it generates ninja files, `gn gen <out_dir> -v`.
+
+Use `gn ls <out_dir>` to list the build targets. Knowing the target name is essential for further investigation.
+<details>
+<summary>See example output.</summary>
+
+    $  gn ls out/host/
+    ...
+    //examples/shell/shell_common:shell_common
+    //examples/shell/standalone:chip-shell
+    //examples/shell/standalone:standalone
+    ...
+</details>
+
+A summary for the given target (from above) can be displayed with `gn desc <out_dir> <target_name>`. Add a `<what_to_show>` param for more fine-grained info, e.g.:
+
+- `gn desc <out_dir> <target_name> cflags --blame` to show the cflags and check their origin,
+    <details>
+    <summary>See example output.</summary>
+
+        $  gn desc out/host/ //examples/shell/shell_common:shell_common cflags --blame
+        From //build/config/compiler:optimize_default
+             (Added by //build/config/defaults.gni:31)
+          -O0
+        ...
+        From //build/chip/linux:glib
+             (Added by //build/chip/linux/gdbus_library.gni:99)
+          -I/usr/include/gio-unix-2.0
+          -I/usr/include/libmount
+          -I/usr/include/blkid
+          -I/usr/include/glib-2.0
+          -I/usr/lib/x86_64-linux-gnu/glib-2.0/include
+        ...
+    </details>
+- `gn desc <out_dir> <target_name> ldflags --blame` to show the ldflags,
+    <details>
+    <summary>See example output.</summary>
+
+        $  gn desc out/host/ //examples/shell/shell_common:shell_common ldflags --blame
+        ...
+        From //build/config/compiler:warnings_default
+             (Added by //build/config/defaults.gni:58)
+          -Wl,--fatal-warnings
+          -Werror
+          -Wl,-z,defs
+        ...
+    </details>
+- `gn desc <out_dir> <target_name> defines --blame` to show the defines,
+    <details>
+    <summary>See example output.</summary>
+
+        $  gn desc out/host/ //examples/shell/shell_common:shell_common defines --blame
+        From //examples/shell/shell_common:shell_common_config
+             (Added by //examples/shell/shell_common/BUILD.gn:55)
+          ENABLE_CHIP_SHELL
+          OPENTHREAD_CONFIG_CLI_TRANSPORT=OT_CLI_TRANSPORT_CONSOLE
+        From //src:includes
+             (Added by //src/app/BUILD.gn:54)
+          CHIP_HAVE_CONFIG_H=1
+          CHIP_DEVICE_CONFIG_ENABLE_CHIPOBLE=true
+        From //src/lwip:lwip_base_config
+             (Added by //third_party/lwip/lwip.gni:297)
+          LWIP_IPV4=1
+          LWIP_IPV6=1
+        ...
+    </details>
+- **`gn desc <out_dir> <target_name> deps --tree` to show a dependency tree**.
+    <details>
+    <summary>See example output.</summary>
+
+        $  gn desc out/host/ //examples/shell/shell_common:shell_common deps
+        //src/lib:lib
+        //src/lib/shell:shell
+        //src/setup_payload:setup_payload
+
+        $  gn desc out/host/ //examples/shell/shell_common:shell_common deps --tree
+        //src/lib:lib
+          //src/app:app
+            //src/app:codec_headers
+            //src/lib/support:support
+              //src/ble:ble_config_header
+                //src/ble:ble_buildconfig
+                  //src/ble:gen_ble_buildconfig
+          ...
+        //src/lib/shell:shell
+          //src/lib/core:core...
+          //src/lib/support:support...
+        //src/setup_payload:setup_payload...
+    </details>
+
+To find all **targets that depend on the given target**, use `gn refs <out_dir> <target_name>`.
+<details>
+<summary>See example output.</summary>
+
+    $  gn refs out/host/ //src/lib/shell:shell
+    //:default
+    //examples/shell/shell_common:shell_common
+    //examples/shell/standalone:chip-shell
+    //src/lib/shell/tests:tests_common
+</details>
+
+To see all targets that list a given file in their `sources`, use `gn refs <out_dir> <file_name>`.
+<details>
+<summary>See example output.</summary>
+
+    $  gn refs out/host/ src/ble/BleConfig.h
+    //src/ble:ble
+    //src/ble:ble_config_header
+</details>
+
+You can also **discover the paths of dependencies between two targets**. To do that, use `gn path <out_dir> <target_one> <target_two>`.
+<details>
+<summary>See example output.</summary>
+
+    $  gn path out/host/ //examples/shell/shell_common:shell_common //src/ble:ble_config_header
+    //examples/shell/shell_common:shell_common --[public]-->
+    //src/lib:lib --[public]-->
+    //src/ble:ble --[public]-->
+    //src/ble:ble_config_header
+
+    Showing one of 18 "interesting" non-data paths. 18 of them are public.
+</details>
+
+Apart from the verbose flag mentioned above, you can use the `print()` command in any of the `BUILD.gn` files to dump arbitrary data, e.g.
+
+    executable("hello") {
+      print(configs)
+    }
+
