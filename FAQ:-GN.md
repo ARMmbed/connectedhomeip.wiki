@@ -35,6 +35,11 @@ Build targets can be listed with the command `gn ls <path-to-output>`.
 
 Build arguments are described in the build files, they're often assigned to default values. To list all the arguments available for a build, use the following command: `gn args --list <path-to-output>`. The commands prints the name of build arguments, their description and their value for this output path. To see only the non-default values, use: `gn args --list --overrides-only <path-to-output>`.
 
+## How do I override build arguments ? 
+
+Build arguments can be defined for a build using the command `gn args <path-to-output>`. Overrides of the build arguments are stored in the file `args.gn` located at the root of the build output folder.
+
+
 ## What are GN main concepts ?
 
 GN is a meta build generator that generates [Ninja](https://ninja-build.org/) files. GN stands for Generate Ninja. 
