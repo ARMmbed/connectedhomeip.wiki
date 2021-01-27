@@ -25,6 +25,25 @@ As a result of the chip-module's operation, a chip-module is created inside the 
 The chip-gn is a building CHIP libraries layer. It contains GN building configuration files and the main _BUILD.gn_. The default build arguments are set to ARM CPU, Zephyr OS and nrfconnect platform(_.gn_ and _args.gni_). In addition, depending on the application being built, other dependencies are added to the platform group(_BUILD.gn_). Also, the toolchain for this platform is defined in a _toolchain/BUILD.gn_ file.
 As a result of the chip-gn's operation, a chip library is created inside the application build directory (_build/modules/chip-module/lib/libCHIP.a_).
 
+List of parameters that should be defined before building CHIP library:
+* chip_device_platform
+* chip_project_config_include
+* chip_system_project_config_include
+* chip_ble_project_config_include
+* chip_build_tests
+* chip_build_libshell
+* chip_build_pw_rpc_lib
+* chip_enable_openthread
+* chip_inet_config_enable_ipv4
+* chip_inet_config_enable_raw_endpoint
+* chip_inet_config_enable_tcp_endpoint
+* chip_inet_config_enable_dns_resolver
+* custom_toolchain
+* mbedtls_target
+* target_cpu
+* target_os
+* is_debug
+
 # Summary
 This example shows how can we integrate the CHIP connectivity protocol with CMake-based projects. It is a complex but ready-to-use solution.
 
