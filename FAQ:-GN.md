@@ -7,7 +7,7 @@ GN is a meta build system that generates ninja (GN) files. The build itself is t
 
 ## How do I get GN ? 
 
-GN can be downloaded from its [git repository](https://gn.googlesource.com/gn/) that contains build instructions at the root. GN is automatically available if you open the CHIP project in a VSCode remote container. 
+GN can be downloaded from its [git repository](https://gn.googlesource.com/gn/) that contains build instructions at the root. GN is automatically available if you open the CHIP project in a VSCode remote container or use the environment setup script by executing `source scripts/activate.sh`.
 
 ## Where is GN documentation ? 
 
@@ -73,17 +73,20 @@ Therefore, if you want to build your code as a library, you just need to create 
 
 Simple example:
 
-    static_library(“base”) {
-      sources = [
-        “a.cc”,    
-        “b.cc”,
-      ] 
+```gn
+static_library(“base”) {
+  sources = [
+    “a.cc”,
+    “b.cc”,
+  ]
 
-      deps = [
-        “//fancypants”,
-        “//foo/bar:baz”,
-      ]
-    }
+  deps = [
+    “//fancypants”,
+    “//foo/bar:baz”,
+  ]
+}
+```
+
 A source set is a collection of sources that get compiled but are not linked to produce any kind of library. Instead, the resulting object files are implicitly added to the linker line of all targets that depend on the source set. More details: [GN source set](https://gn.googlesource.com/gn/+/master/docs/reference.md#func_source_set)
 
 Static library details: [GN static library](https://gn.googlesource.com/gn/+/master/docs/reference.md#func_static_library) or `gn help static_library`
@@ -111,6 +114,51 @@ executable("hello") {
 
 </details>
 
+## How to add dependencies?
+
+Dependencies are the core of GN. Every `BUILD.gn` file is loaded **conditionally** -- there has to be a dependency on a label in that directory. No wildcards are allowed. To get built, every target has to be listed as a dependency of some target. You can use a `group` target type to collect a set of dependencies into one target (`default` target is a group).
+
+There are a couple of dependency types that may be added to a target definition:
+
+- `deps` -- Specify **private dependencies** of a target. Private dependencies are propagated up the dependency tree and linked to dependent targets, but do not grant the ability to include headers from the dependency. Public configs are not forwarded. See `gn help deps`.
+- `public_deps` -- **Public dependencies** additionally express that the current target exposes the listed deps as part of its public API. Public condigs are forwarded and public headers in the dependency are usable by dependents (includes do not require a direct dependency or visibility). See `gn help public_deps`.
+- `data` -- Data files that are **runtime dependencies** for a given target. Since these are runtime dependencies, they do not affect which targets are built or when. See `gn help data` and `gn help runtime_deps`.
+- `data_deps` -- **Non-linked dependencies**. This is normally used for things like plugins or helper programs that a target needs at runtime. See `gn help data_deps`.
+- `inputs` -- **Additional compile-time dependencies**. Inputs are typically only used for `action` and `action_foreach` targets (input files to a script). See `gn help inputs`.
+
+<details>
+<summary>See examples.</summary>
+
+```gn
+# This target can include files from "c" but not from
+# "super_secret_implementation_details".
+executable("a") {
+  deps = [ ":b" ]
+}
+
+shared_library("b") {
+  deps = [ ":super_secret_implementation_details" ]
+  public_deps = [ ":c" ]
+}
+```
+
+```gn
+executable("foo") {
+  deps = [ "//base" ]
+  # Non-linked dependencies that a target needs at runtime.
+  data_deps = [ "//plugins:my_runtime_plugin" ]
+}
+```
+
+```gn
+action("myscript") {
+  script = "domything.py"
+  # Input files to a script.
+  inputs = [ "input.data" ]
+}
+```
+
+</details>
 
 ## How do I inspect or debug the GN environment?
 
@@ -239,7 +287,8 @@ You can also **discover the paths of dependencies between two targets**. To do t
 
 Apart from the verbose flag mentioned above, you can use the `print()` command in any of the `BUILD.gn` files to dump arbitrary data, e.g.
 
-    executable("hello") {
-      print(configs)
-    }
-
+```gn
+executable("hello") {
+  print(configs)
+}
+```
