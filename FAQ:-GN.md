@@ -37,8 +37,7 @@ Build arguments are described in the build files, they're often assigned to defa
 
 ## How do I override build arguments ? 
 
-Build arguments can be defined for a build using the command `gn args <path-to-output>`. Overrides of the build arguments are stored in the file `args.gn` located at the root of the build output folder.
-
+Build arguments can be defined for a build using the command `gn args <path-to-output>`. Overrides of the build arguments are stored in the file `args.gn` located at the root of the build output folder. The default arg values are provided in `declare_args()` blocks of `BUILD.gn` files.
 
 ## What are GN main concepts ?
 
@@ -159,6 +158,22 @@ action("myscript") {
 ```
 
 </details>
+
+## How do I define the target platform?
+
+You can specify a cross-compile build by setting `target_os` and `target_cpu` args. By default the build config files will usually set them to the host's values, so e.g. on an x64 Linux machine `gn gen <out_dir>` is equivalent to `gn gen <out_dir> --args='target_os="linux" target_cpu="x64"'`.
+
+To do a 64-bit MIPS Chrome OS cross-compile:
+
+```bash
+gn gen <out_dir> --args='target_os="chromeos" target_cpu="mips64el"'
+```
+
+See `gn help target_cpu` and `gn help target_os`.
+
+If you are defining a new toolchain, you are responsible for making sure that `current_cpu` is set appropriately in your toolchain definitions; if you are using the stock templates like `gcc_toolchain` and `msvc_toolchain`, that means you are responsible for making sure that `toolchain_cpu` and `toolchain_os` are set as appropriate in the template invocations.
+
+When writing rules in various `BUILD.gn` files, `current_cpu` should be used rather than `target_cpu` most of the time.
 
 ## How do I inspect or debug the GN environment?
 
