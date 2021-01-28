@@ -26,23 +26,21 @@ The chip-gn is a building CHIP libraries layer. It contains GN building configur
 As a result of the chip-gn's operation, a chip library is created inside the application build directory (_build/modules/chip-module/lib/libCHIP.a_).
 
 List of parameters that should be defined before building CHIP library:
-* chip_device_platform
-* chip_project_config_include
-* chip_system_project_config_include
-* chip_ble_project_config_include
-* chip_build_tests
-* chip_build_libshell
-* chip_build_pw_rpc_lib
-* chip_enable_openthread
-* chip_inet_config_enable_ipv4
-* chip_inet_config_enable_raw_endpoint
-* chip_inet_config_enable_tcp_endpoint
-* chip_inet_config_enable_dns_resolver
-* custom_toolchain
-* mbedtls_target
-* target_cpu
-* target_os
-* is_debug
+* chip_device_platform - [platform] - definition of platform for CHIP project
+* chip_project_config_include - [project] - path to custom project CHIP configuration  
+* chip_system_project_config_include - [project] - path to custom system project CHIP configuration 
+* chip_ble_project_config_include - [project] - path to custom BLE project CHIP configuration
+* chip_build_tests - [project] - definition of using test dependency for project
+* chip_enable_openthread - [project] - definition of using openthread dependency for project
+* chip_inet_config_enable_ipv4 - [platform] - definition of enabling IPv4 for platform
+* custom_toolchain - [platform] - definition of custom toolchain dependency for platform
+* mbedtls_target - [platform] - definition of mbedtls dependency for platform
+* target_cpu - [project] - definition of target CPU for CHIP project
+* target_os - [project] - definition of target OS for CHIP project
+* is_debug - [project] - definition of debug mode for project
+
+**NOTE:** 
+Perhaps that these are not all parameters that should be defined to configure the mbed project. Depending on the dependency between the CHIP and the Mbed some functionalities should be turned on and some turned of.
 
 # Summary
 This example shows how can we integrate the CHIP connectivity protocol with CMake-based projects. It is a complex but ready-to-use solution.
