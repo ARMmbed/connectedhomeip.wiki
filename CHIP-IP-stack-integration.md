@@ -1,3 +1,0 @@
-# Brief
-
-# Integration approach
