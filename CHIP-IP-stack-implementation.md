@@ -1,5 +1,5 @@
 # Brief
-This page describes the communication over IP implementation in the CHIP project. It allows you to better understand the individual IP layers and their use in the application.
+This page describes the communication over IP implementation in the CHIP project. It allows you to better understand the individual IP layers and their configuration.
   
 # Implementation approach
 ![CHIP IP architecture diagram](https://raw.githubusercontent.com/ARMmbed/connectedhomeip/development/docs/images/CHIP_IP_pyramid.png)
