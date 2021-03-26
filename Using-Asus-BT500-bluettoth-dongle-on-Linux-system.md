@@ -23,5 +23,5 @@ To solve that problem, a new driver from the ASUS webpage has to be installed on
 
 Now RTK chip can be recognized by the system and bluetooth function can be used.
 
-# Uninstallation
+## Uninstallation
      $ sudo make uninstall
