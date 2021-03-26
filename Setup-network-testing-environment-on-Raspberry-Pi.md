@@ -19,9 +19,9 @@ We want to use Raspberry Pi 4 as a testing platform for testing.
 
 One of the cases can perform manual or automated tests for WiFi connection and TCP/UDP communication.
 To do this, you must properly configure it by:
-1. setting Wifi AP on Raspberry Pi
-2. create UDP/TCP echo server
-3. install network packet analyzer, which lets you see the conversation packets
+1. Setup WiFi AP on Raspberry Pi
+2. Create UDP/TCP echo server
+3. Install network packet analyzer
 
 # Steps
 Before you start:
