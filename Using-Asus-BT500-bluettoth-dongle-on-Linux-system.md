@@ -1,4 +1,3 @@
-# Using Asus BT500 bluettoth dongle on Linux system
 Depending on Linux kernel version used, the ASUS BT500 may now work as expected out-of-the-box - especially the BLE functionality.
 
 This is caused by a quite new Raltek 8761BU chipset inside the BT500, which is not supported by `btrtl` Linux kernel driver (it supports 8761B but not the 8761BU). 
