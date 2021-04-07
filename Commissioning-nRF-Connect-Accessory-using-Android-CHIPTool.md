@@ -194,14 +194,27 @@ following steps:
 >     $ sudo snap install network-manager
 >     $ sudo snap connect network-manager:nmcli
 
-1.  Enable Wi-Fi hotspot using nmcli tool:
+1.  Create Wi-Fi hotspot using nmcli tool:
 
-        $ nmcli device wifi hotspot con-name Hotspot ssid <hotspot_ssid> band bg password <hotspot_passwd>
+        $ nmcli con add type wifi ifname wlan0 con-name Hotspot autoconnect yes ssid Hostspot
 
-5.  Run the following command to assign a well-known IPv6 address to the hotspot
+2.  Setup hotspot IPV4 settings:
+
+        $ nmcli con modify Hotspot 802-11-wireless.mode ap 802-11-wireless.band bg ipv4.method shared
+
+3.  Run the following command to assign a well-known IPv6 address to the hotspot
     interface:
 
         $ nmcli connection modify Hotspot ipv6.method manual ipv6.addresses 2001:db8:2::1/64
+
+4.  Run the following command to set hotspot password:
+
+        $ nmcli con modify Hotspot wifi-sec.key-mgmt wpa-psk
+        $ nmcli con modify Hotspot wifi-sec.psk "<user password>"
+
+5.  Enable created hotspot:
+
+        $ nmcli con up Hotspot
 
 6.  Run the following command to install Routing Advertisement Daemon (radvd),
     which enables the IPv6 auto-configuration of devices that connect to the
@@ -231,14 +244,14 @@ following steps:
 
 9.  Start the radvd service by running the following command:
 
-        $ systemctl start radvd
+        $ sudo systemctl start radvd
 
 To automatically start the radvd service on every reboot, run the following
 command:
 
-    $ systemctl enable radvd
+    $ sudo systemctl enable radvd
 
-> If you use Ubuntu 18.04 or Ubuntu Server, a DHCP server is not configured automatically when
+> If you use Ubuntu 18.04 a DHCP server is not configured automatically when
 > creating a Wi-Fi hotspot. As a result, devices that connect to the hotspot
 > will not be assigned an IPv4 address and may not work properly. To address the
 > problem, install and configure a DHCP server on the hotspot interface. For
@@ -299,9 +312,10 @@ CHIPTool is now ready to be used for commissioning.
 To prepare the accessory device for commissioning, complete the following steps:
 
 1.  Use a terminal emulator to connect to the UART console of the accessory
-    device. For details, see the
-    [Using CLI in nRF Connect SDK examples](nrfconnect_examples_cli.md) guide.
-    This will grant you access to the application logs.
+    device. For example:
+
+        $ screen /dev/ttyACM0 115200
+
 2.  Hold **Button 1** on the accessory device for more than 6 s to trigger the
     factory reset of the device.
 3.  Find a message similar to the following one in the application logs:
@@ -359,4 +373,31 @@ to the device. Check the connection with the following steps:
 
 The **LED 2** on the device turns on or off based on the changes of the lock
 state.
+
+Additionally lock state change will be reported in device logs:
+
+     ...
+     I: 494374[SVR] Packet received from UDP:2001:db8:2:0:781d:c598:8290:7356:11097: zu bytes
+     D: 494381[ZCL] APS frame processing success!
+     I: 494386[ZCL] RX len 3, ep 1, clus 0x 6 
+     I: 494389[ZCL]  FC 1 seq 0 cmd 2 payload[
+     I: 494393[ZCL] NULL
+     I: 494395[ZCL] ]
+     I: 494396[ZCL] On/Off set value: 1 2
+     I: 494400[ZCL] Toggle on/off from 1 to 0
+     D: 494403[ZCL] Measured APS frame size 11
+     D: 494407[ZCL] Successfully encoded 11 bytes
+     D: 494411[IN] Secure message was encrypted: Msg ID 25
+     I: 494416[IN] Sending msg from lu to lu
+     I: 494420[IN] Sending secure msg on generic transport
+     I: 494425[IN] Secure msg send status 0
+     I: 494428[ZCL] T   0:TX (0x6861a) Ucast 0x00x7148f
+     I: 494433[ZCL] TX buffer: [
+     I: 494435[ZCL] 0hX0hX0hX0hX0hX
+     I: 494438[ZCL] ]
+     D: 494440[ZCL] Data model processing success!
+     I: Unlock Action has been initiated
+     I: Unlock Action has been completed
+     ...
+
 
