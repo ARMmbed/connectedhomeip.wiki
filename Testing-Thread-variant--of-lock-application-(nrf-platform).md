@@ -1,5 +1,3 @@
-# Testing Thread variant of lock application (nrf-platform)
-
 This article describes how to use
 [CHIPTool](../../src/android/CHIPTool/README.md) for Android smartphones to
 commission a Nordic Semiconductor nRF52840 DK running
