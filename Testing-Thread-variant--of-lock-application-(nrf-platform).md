@@ -1,4 +1,4 @@
-# Commissioning nRF Connect Accessory using Android CHIPTool
+# Editing Testing Thread variant of lock application (nrf-platform)
 
 This article describes how to use
 [CHIPTool](../../src/android/CHIPTool/README.md) for Android smartphones to
@@ -89,11 +89,11 @@ You need the following hardware and software to build a Thread Border Router:
 -   Smartphone compatible with Android 8.0 or later
 -   PC with the following characteristics:
 
-    -   Software: Ubuntu 20.04 and Docker installed
+    -   Software: Ubuntu 20.04 (or higher) and Docker installed
     -   Hardware: A spare Wi-Fi card
 
-While this page references Ubuntu 20.04, all the procedures can be completed
-using other popular operating systems.
+While this page references Ubuntu Server 20.10 run on RPI 4, all the procedures can be completed
+using other popular operating systems and regular PC.
 
 <hr>
 
