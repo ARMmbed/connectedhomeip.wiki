@@ -1,4 +1,4 @@
-# Editing Testing Thread variant of lock application (nrf-platform)
+# Testing Thread variant of lock application (nrf-platform)
 
 This article describes how to use
 [CHIPTool](../../src/android/CHIPTool/README.md) for Android smartphones to
