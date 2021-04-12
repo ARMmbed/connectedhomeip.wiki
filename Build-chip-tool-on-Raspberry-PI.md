@@ -16,7 +16,7 @@ An example application that uses CHIP to send messages to a CHIP server.
 
 -   Install tool chain
 
-          $ sudo apt-get install git gcc g++ python pkg-config libssl-dev libdbus-1-dev libglib2.0-dev ninja-build python3-venv python3-dev unzip
+          $ sudo apt-get install git python pkg-config python3-venv python3-dev libssl-dev libdbus-1-dev libglib2.0-dev ninja-build libavahi-client-dev  
 
 -   Build the example application:
 
