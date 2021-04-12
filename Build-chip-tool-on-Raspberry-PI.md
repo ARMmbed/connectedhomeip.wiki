@@ -1,9 +1,6 @@
-# CHIP Linux Lighting Example
+# Building CHIP  Raspberry PI Ubuntu Client Example
 
-An example showing the use of CHIP on the Linux. The document will describe how
-to build and run CHIP Linux Lighting Example on Raspberry Pi. This doc is tested
-on **Ubuntu for Raspberry Pi Server 20.04 LTS (aarch64)** and **Ubuntu for
-Raspberry Pi Desktop 20.10 (aarch64)**
+An example application that uses CHIP to send messages to a CHIP server.
 
 <hr>
 
@@ -23,38 +20,18 @@ Raspberry Pi Desktop 20.10 (aarch64)**
 
 -   Build the example application:
 
-          $ cd ~/connectedhomeip/examples/lighting-app/linux
+          $ examples/chip-tool
           $ git submodule update --init
           $ source third_party/connectedhomeip/scripts/activate.sh
           $ gn gen out/debug
           $ ninja -C out/debug
 
--   To delete generated executable, libraries and object files use:
 
-          $ cd ~/connectedhomeip/examples/lighting-app/linux
-          $ rm -rf out/
-
-<a name="running-complete-example"></a>
-
-## Running the Complete Example on Raspberry Pi 4
-
-> If you want to test ZCL, please disable Rendezvous
->
->     gn gen out/debug --args='bypass_rendezvous=true'
->     ninja -C out/debug
->
-> Note that GN will set bypass_rendezvous for future builds, to enable
-> rendezvous, re-generate using
->
->     gn gen out/debug --args='chip_bypass_rendezvous=false'
 
 -   Prerequisites
 
     1. A Raspberry Pi 4 board
-    2. A USB Bluetooth Dongle, Ubuntu desktop will send Bluetooth advertisement,
-       which will block CHIP from connecting via BLE. On Ubuntu server, you need
-       to install `pi-bluetooth` via APT.
-    3. Ubuntu 20.04 or newer image for ARM64 platform.
+    2. Ubuntu 20.04 or newer image for ARM64 platform.
 
 -   Building
 
