@@ -58,12 +58,24 @@ An example application that uses CHIP to send messages to a CHIP server.
                       RX bytes:8609495 acl:14 sco:0 events:217484 errors:0
                       TX bytes:92185 acl:20 sco:0 commands:5259 errors:0
 
-        -   Run Linux Lighting Example App
+        -   Run Linux Chip tool App
 
-                  $ cd ~/connectedhomeip/examples/lighting-app/linux
-                  $ sudo out/debug/chip-tool-server --ble-device [bluetooth device number]
-                  # In this example, the device we want to use is hci1
-                  $ sudo out/debug/chip-tool-server --ble-device 1
+                -   After the application is built, it can be found in the build directory as
+    `out/debug/chip-tool`
 
-        -   Test the device using ChipDeviceController on your laptop /
-            workstation etc.
+## Using the Client to Pair a device
+
+In order to send commands to a device, it must be paired with the client.
+
+#### Pair a device
+
+To initiate a client pairing request to a device, run the built executable and
+choose the pairing mode.
+
+##### Pair a device configured to bypass Rendezvous
+
+The command below pair a device with the provided IP address and port of the
+server to talk to.
+
+    $ chip-tool pairing bypass 192.168.0.30 11097
+     
