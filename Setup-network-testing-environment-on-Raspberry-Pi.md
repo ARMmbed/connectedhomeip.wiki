@@ -2,19 +2,19 @@
 
 - [Brief](#brief)
 - [Steps](#steps)
-  * [Setting up a Raspberry Pi as a routed wireless access point (Raspberry Pi OS)](#setting-up-a-raspberry-pi-as-a-routed-wireless-access-point--raspberry-pi-os-)
+  * [Setting up a Raspberry Pi as a routed wireless access point with Raspberry Pi OS](#setting-up-a-raspberry-pi-as-a-routed-wireless-access-point-with-raspberry-pi-os)
     + [Install the access point and network management software](#install-the-access-point-and-network-management-software)
     + [Set up the network router](#set-up-the-network-router)
     + [Configure the DHCP and DNS services for the wireless network](#configure-the-dhcp-and-dns-services-for-the-wireless-network)
     + [Configure the access point software](#configure-the-access-point-software)
     + [Run your new wireless access point](#run-your-new-wireless-access-point)
-  * [Setting up a Raspberry Pi as a routed wireless access point (Ubuntu Server 20.10)](#setting-up-a-raspberry-pi-as-a-routed-wireless-access-point--ubuntu-server-2010-)
+  * [Setting up a Raspberry Pi as a routed wireless access point with Ubuntu Server 20.10](#setting-up-a-raspberry-pi-as-a-routed-wireless-access-point-with-ubuntu-server-2010)
     + [Install Network Manager](#install-network-manager)
     + [Disable cloud-init](#disable-cloud-init)
     + [Create custom Netplan configuration](#create-custom-netplan-configuration)
     + [Apply the Netplan configuration](#apply-the-netplan-configuration)
     + [Run WiFi AP](#run-wifi-ap)
-  * [Setting TCP/UDP echo server](#setting-tcp-udp-echo-server)
+  * [Setting TCP and UDP echo server](#setting-tcp-and-udp-echo-server)
   * [Install network packet analyzer](#install-network-packet-analyzer)
 - [Reference](#reference)
 
@@ -34,7 +34,7 @@ Before you start:
 * Ensure you have administrative access to your Raspberry Pi. The network setup will be modified as part of the installation: local access, with screen and keyboard connected to your Raspberry Pi, is recommended.
 * Connect your Raspberry Pi to the Ethernet network and boot the Raspberry Pi OS.
 
-## Setting up a Raspberry Pi as a routed wireless access point (Raspberry Pi OS)
+## Setting up a Raspberry Pi as a routed wireless access point with Raspberry Pi OS
 ### Install the access point and network management software
 
 In order to work as an access point, the Raspberry Pi needs to have the `hostapd` access point software package installed:
@@ -164,7 +164,7 @@ Now restart your Raspberry Pi and verify that the wireless access point becomes 
 
 `sudo systemctl reboot`
 
-## Setting up a Raspberry Pi as a routed wireless access point (Ubuntu Server 20.10)
+## Setting up a Raspberry Pi as a routed wireless access point with Ubuntu Server 20.10
 
 ### Install Network Manager
 `sudo apt install network-manager`
@@ -207,7 +207,7 @@ sudo netplan apply
 ### Run WiFi AP
 `sudo reboot`
 
-## Setting TCP/UDP echo server
+## Setting TCP and UDP echo server
 
 For this case we can use **Echo Service** it is a very simple Linux service that simply echos back whatever it is sent.
 
