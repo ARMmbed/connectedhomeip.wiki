@@ -167,7 +167,7 @@ Now restart your Raspberry Pi and verify that the wireless access point becomes 
 ## Setting up a Raspberry Pi as a routed wireless access point (Ubuntu Server 20.10)
 
 ### Install Network Manager
-sudo apt install network-manager
+`sudo apt install network-manager`
 
 ### Disable cloud-init
 ```
