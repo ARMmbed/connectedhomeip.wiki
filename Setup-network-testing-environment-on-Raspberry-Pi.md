@@ -27,9 +27,8 @@ To do this, you must properly configure it by:
 Before you start:
 * Ensure you have administrative access to your Raspberry Pi. The network setup will be modified as part of the installation: local access, with screen and keyboard connected to your Raspberry Pi, is recommended.
 * Connect your Raspberry Pi to the Ethernet network and boot the Raspberry Pi OS.
-* Ensure the Raspberry Pi OS on your Raspberry Pi is up-to-date and reboot if packages were installed in the process.
 
-## Setting up a Raspberry Pi as a routed wireless access point
+## Setting up a Raspberry Pi as a routed wireless access point (Raspberry Pi OS)
 ### Install the access point and network management software
 
 In order to work as an access point, the Raspberry Pi needs to have the `hostapd` access point software package installed:
@@ -158,6 +157,49 @@ Note that when changing the hw_mode, you may need to also change the channel.
 Now restart your Raspberry Pi and verify that the wireless access point becomes automatically available.
 
 `sudo systemctl reboot`
+
+## Setting up a Raspberry Pi as a routed wireless access point (Ubuntu Server 20.10)
+
+### Install Network Manager
+sudo apt install network-manager
+
+### Disable cloud-init
+```
+cp /etc/netplan/50-cloud-init.yaml /etc/netplan/50-cloud-init.yaml.bak
+```
+
+### Create custom Netplan configuration
+```
+sudo chmod 640 /etc/netplan/50-cloud-init.yaml
+sudo nano 50-cloud-init.yaml
+```
+Add WiFi access information to your-cloud-init.yaml file.
+```
+network:
+  version: 2
+  renderer: NetworkManager
+  ethernets:
+    eth0:
+      dhcp4: true
+      optional: true
+  wifis:
+    wlan0:
+      dhcp4: true
+      optional: true
+      access-points:
+        "network ssid":
+          password: "network password"
+          mode: ap
+```
+
+### Apply the Netplan configuration
+```
+sudo netplan generate
+sudo netplan apply
+```
+
+### Run WiFi AP
+`sudo reboot`
 
 ## Setting TCP/UDP echo server
 
