@@ -10,9 +10,9 @@
     + [Run your new wireless access point](#run-your-new-wireless-access-point)
   * [Setting up a Raspberry Pi as a routed wireless access point with Ubuntu Server 20.10](#setting-up-a-raspberry-pi-as-a-routed-wireless-access-point-with-ubuntu-server-2010)
     + [Install Network Manager](#install-network-manager)
-    + [Disable cloud-init](#disable-cloud-init)
-    + [Create custom Netplan configuration](#create-custom-netplan-configuration)
-    + [Apply the Netplan configuration](#apply-the-netplan-configuration)
+    + [Create Wi-Fi hotspot](#create-wi-fi-hotspot)
+    + [Setup network interface settings](#setup-network-interface-settings)
+    + [Set network security settings](#set-network-security-settings)
     + [Run WiFi AP](#run-wifi-ap)
   * [Setting TCP and UDP echo server](#setting-tcp-and-udp-echo-server)
   * [Install network packet analyzer](#install-network-packet-analyzer)
@@ -169,43 +169,31 @@ Now restart your Raspberry Pi and verify that the wireless access point becomes 
 ### Install Network Manager
 `sudo apt install network-manager`
 
-### Disable cloud-init
+### Create Wi-Fi hotspot
+
+Use the network manager command-line interface to create WiFi AP.
+
+Check network interface (wlan0 for RaspberryPI), set connection name (i.e. WiFiAp), set auto-connect option, set SSID of your wireless network. 
+
 ```
-cp /etc/netplan/50-cloud-init.yaml /etc/netplan/50-cloud-init.yaml.bak
+sudo nmcli con add type wifi ifname wlan0 con-name WiFiAp autoconnect yes ssid <network ssid>
 ```
 
-### Create custom Netplan configuration
+### Setup network interface settings
+
+Set WiFi interface settings such as access point mode, the frequency band of the network, security protocol and IPv4 address shared.
 ```
-sudo chmod 640 /etc/netplan/50-cloud-init.yaml
-sudo nano 50-cloud-init.yaml
-```
-Add WiFi access information to your-cloud-init.yaml file.
-```
-network:
-  version: 2
-  renderer: NetworkManager
-  ethernets:
-    eth0:
-      dhcp4: true
-      optional: true
-  wifis:
-    wlan0:
-      dhcp4: true
-      optional: true
-      access-points:
-        "network ssid":
-          password: "network password"
-          mode: ap
+sudo nmcli con modify WiFiAp 802-11-wireless.mode ap 802-11-wireless.band bg ipv4.method shared
 ```
 
-### Apply the Netplan configuration
+### Set network security settings
+Set WiFi security settings such as WPA protocol ("wpa" - allow WPA or "rsn" - allow WPA2/RSN), key management used for the connection, Pre-Shared-Key for WPA networks.
 ```
-sudo netplan generate
-sudo netplan apply
+sudo nmcli con modify WiFiAp wifi-sec.proto rsn wifi-sec.key-mgmt wpa-psk wifi-sec.psk "<network password>"
 ```
 
 ### Run WiFi AP
-`sudo reboot`
+`sudo nmcli con up WiFiAp`
 
 ## Setting TCP and UDP echo server
 
