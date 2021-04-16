@@ -176,7 +176,7 @@ Use the network manager command-line interface to create WiFi AP.
 Check network interface (wlan0 for RaspberryPI), set connection name (i.e. WiFiAp), set auto-connect option, set SSID of your wireless network. 
 
 ```
-sudo nmcli con add type wifi ifname wlan0 con-name WiFiAp autoconnect yes ssid <network ssid>
+sudo nmcli con add type wifi ifname wlan0 con-name WiFiAp autoconnect true ssid <network ssid>
 ```
 
 ### Setup network interface settings
