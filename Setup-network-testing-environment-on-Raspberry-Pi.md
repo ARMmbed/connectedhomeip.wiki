@@ -189,7 +189,7 @@ sudo nmcli con modify WiFiAp 802-11-wireless.mode ap 802-11-wireless.band bg ipv
 ### Set network security settings
 Set WiFi security settings such as WPA protocol ("wpa" - allow WPA or "rsn" - allow WPA2/RSN), key management used for the connection, Pre-Shared-Key for WPA networks.
 ```
-sudo nmcli con modify WiFiAp wifi-sec.proto rsn wifi-sec.key-mgmt wpa-psk wifi-sec.psk "<network password>"
+sudo nmcli con modify WiFiAp 802-11-wireless-security.proto rsn wifi-sec.key-mgmt wpa-psk wifi-sec.psk "<network password>"
 ```
 
 ### Run WiFi AP
