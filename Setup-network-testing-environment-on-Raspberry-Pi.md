@@ -1,7 +1,8 @@
 # Table of contents
 
 - [Brief](#brief)
-- [Steps](#steps)
+- [Configuration with scripts](#configuration-with-scripts)
+- [Manual steps](#manual-steps)
   * [Setting up a Raspberry Pi as a routed wireless access point with Raspberry Pi OS](#setting-up-a-raspberry-pi-as-a-routed-wireless-access-point-with-raspberry-pi-os)
     + [Install the access point and network management software](#install-the-access-point-and-network-management-software)
     + [Set up the network router](#set-up-the-network-router)
@@ -16,6 +17,7 @@
     + [Run WiFi AP](#run-wifi-ap)
   * [Setting TCP and UDP echo server](#setting-tcp-and-udp-echo-server)
   * [Install network packet analyzer](#install-network-packet-analyzer)
+  * [Build chip tools](#build-chip-tools)
 - [Reference](#reference)
 
 # Brief
@@ -26,13 +28,36 @@ We want to use Raspberry Pi 4 as a testing platform for testing.
 One of the cases can perform manual or automated tests for WiFi connection and TCP/UDP communication.
 To do this, you must properly configure it by:
 1. Setup WiFi AP on Raspberry Pi
-2. Create UDP/TCP echo server
+2. Run UDP/TCP echo server
 3. Install network packet analyzer
+4. Build chip tools for network testing
 
-# Steps
 Before you start:
-* Ensure you have administrative access to your Raspberry Pi. The network setup will be modified as part of the installation: local access, with screen and keyboard connected to your Raspberry Pi, is recommended.
-* Connect your Raspberry Pi to the Ethernet network and boot the Raspberry Pi OS.
+* Ensure you have administrative access to your Raspberry Pi. The network setup will be modified as part of the installation: local access, with screen and keyboard connected to your Raspberry Pi, is recommended. Then you can use the ssh or VNC server (for desktop distribution) to connect to RPi.
+* Connect your Raspberry Pi to the Ethernet network and boot the Raspberry Pi OS or Ubuntu 20.04 (recommended).
+
+# Configuration with scripts
+
+Create your workspace directory
+
+`mdkir [workspace name] && cd [workspace name]`
+
+Clone CHIP project repository
+
+`git clone --recurse-submodules --branch development https://github.com/ARMmbed/connectedhomeip.git .`
+
+Setup CHIP environment for Linux
+
+`bash scripts/setup/setup_ubuntu_20_04_lts.sh`
+
+Setup network testing environment. You can change default settings by editing the _setup_network_env_ script's variables such as AP SSID and password or DCHP server address. 
+
+`bash scripts/setup/setup_network_env.sh`
+
+That's all. The WiFi access point is created. Echo servers and network packet analyzer are installed. Ready-to-use chip tools you can find in the _$HOME/NetTools_ directory.  
+
+# Manual Steps
+
 
 ## Setting up a Raspberry Pi as a routed wireless access point with Raspberry Pi OS
 ### Install the access point and network management software
@@ -256,6 +281,10 @@ Useful arguments:
 To capture packets from our **echo server** run:
 
 `sudo tcpdump -i wlan0 port 7 -vvX`
+
+## Build chip tools
+
+Build CHIP tools tutorial:  [Buil CHIP tools](https://github.com/ARMmbed/connectedhomeip/wiki/Build-chip-tool-on-Raspberry-PI)
 
 # Reference
 
