@@ -36,14 +36,50 @@ The Mbed CHIP functional tests are coded in Python and use the pyTest framework.
 
 # Requirements
 
+The Mbed CHIP functional testing requires setup testing environment according to instruction: [Setup network testing environment on Raspberry Pi](https://github.com/ARMmbed/connectedhomeip/wiki/Setup-network-testing-environment-on-Raspberry-Pi)
+
+Setup CHIP environment for Mbed platform is required to build CHIP Mbed applications.
+
+The test suite is based on pyTest framework and uses the additional Mbed tools. This also requires installing necessary Python packages.
+
+There is recommended to set up a Python virtual environment to prevent dependency issues.
+
 # Build applications
 
+```
+In this case, we need a script that allows building an application from sources or download artifacts from Github actions or other CI.
+The building option will be useful to run tests "manually" in our testing environment but it requires a proper build environment.
+The downloading artifacts will be good to connect testing with the CI process.
+```
+
 # Flash binaries to device
+
+```
+In order to flash images to the device. the best choice will be to use mbed-flasher tool. 
+Ready-to-use Python application which can be easy integrated with Python test suite. We have to check if all CHIP mbed targets are supported by mbed-flasher.
+```
 
 # Functional tests
 
 ## Configuration
 
+```
+At this point, we need to check what Mbed application and on what target will be tested. 
+Then we need to prepare the proper configuration settings for this case (i.e configuration file) and choose the proper tests to run. 
+For example, we want to test shell example application on CY8CPROTO_062_4343W so we need to :
+* build or download the proper binary file
+* flash image to a proper board (set correct flashing parameters)
+* choose appropriate tests for shell example application i.e network connecting test
+```
+
 ## Running the tests
 
+```
+Run pytest with the appropriate test cases list
+```
+
 ## Tests results
+```
+We can appropriately configure the pytTest output to provide a readable result that can be also saved to the file. 
+Then it could be analyzed by some scripts to extract the desired information.
+```
