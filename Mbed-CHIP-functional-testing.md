@@ -56,7 +56,8 @@ The downloading artifacts will be good to connect testing with the CI process.
 
 ```
 In order to flash images to the device. the best choice will be to use mbed-flasher tool. 
-Ready-to-use Python application which can be easy integrated with Python test suite. We have to check if all CHIP mbed targets are supported by mbed-flasher.
+Ready-to-use Python application which can be easy integrated with Python test suite. 
+We have to check if all CHIP mbed targets are supported by mbed-flasher.
 ```
 
 # Functional tests
