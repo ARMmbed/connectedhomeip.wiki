@@ -1,9 +1,0 @@
-# Brief
-
-This page describes the CHIP project's functional testing approach. It allows you to better understand the use of tools and frameworks for CHIP device validation.
-
-# Functional testing approach
-
-According to the CHIP project design idea:
-
-_"The ability to run tests on actual and emulated hardware is paramount in embedded projects. CHIP is no exception. We want on-device testing to be a first class goal of CHIP architecture. On-device testing requirements apply both to Continuous Integration testing for main CHIP software stack development and to eventual CHIP product certification."_
