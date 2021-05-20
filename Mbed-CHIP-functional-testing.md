@@ -61,6 +61,19 @@ After these steps, the functional test environment is created with:
 * Running TCP and UDP echo servers (with AP_GATEWAY IP address on port 7)
 * Ready-to-use CHIP tools (CHIP_TOOLS_DIR environment variable)
 
+There is also a special script for the easy Mbed board mounting. It adds a static entry in fstab with a new connected device.
+
+Then you can just need to call
+`sudo mount -a`
+to mount the device.
+
+To add the new MBed device you should:
+1. Run script `bash CHIP/src/test_driver/mbed-functional/setup_new_device.sh`
+1. Plug the device
+1. Run `sudo mount -a`
+
+That's all. The new device is ready for testing.
+
 # Build applications
 TODO
 ```
