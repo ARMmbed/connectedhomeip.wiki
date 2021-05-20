@@ -30,22 +30,39 @@ For example, here is a test validating that WiFi connection works:
 1. Sending the command connecting with network credentials
 1. Check device response
 1. Check the device IP address
-1. Checking if there is a new device connected to the host network
 
-The Mbed CHIP functional tests are coded in Python and use the pyTest framework. This also allows for easy integration with external CHIP tools such as device-controller. 
+The Mbed CHIP functional tests are coded in Python and use the pyTest framework. This also allows for easy integration with external CHIP tools such as device-controller.
+The functional test setup is designed for Linux OS (it is conditioned by the requirements of the CHIP project). The preferred runtime environment is Raspberry Pi 4 with Ubuntu 20.04 LTS.
 
-# Requirements
+# Setup
 
-The Mbed CHIP functional testing requires setup testing environment according to instruction: [Setup network testing environment on Raspberry Pi](https://github.com/ARMmbed/connectedhomeip/wiki/Setup-network-testing-environment-on-Raspberry-Pi)
+The Mbed CHIP functional testing requires a setup testing environment.
 
-Setup CHIP environment for Mbed platform is required to build CHIP Mbed applications.
+The first step is to clone the CHIP project repository.
 
-The test suite is based on pyTest framework and uses the additional Mbed tools. This also requires installing necessary Python packages.
+In your user workspace call:
 
-There is recommended to set up a Python virtual environment to prevent dependency issues.
+```
+mkdir -p CHIP
+git clone --branch test-functional-tests --recurse-submodules https://github.com/ARMmbed/connectedhomeip.git CHIP
+```
+
+Then setup Linux environment by calling a specific script:
+
+`bash CHIP/scripts/setup/setup_ubuntu_20_04_lts.sh`
+
+The last step is to run a script to setup a functional test environment:
+
+`bash CHIP/scripts/setup/setup_functional_test_env.sh`
+
+After these steps, the functional test environment is created with:
+* FunctionalTests directory - test workspace with python virtual environment (FUNCTIONAL_TESTS_DIR environment variable)
+* Running WiFi access point (AP_SSID, AP_PASSWORD and AP_GATEWAY environment variables)
+* Running TCP and UDP echo servers (with AP_GATEWAY IP address on port 7)
+* Ready-to-use CHIP tools (CHIP_TOOLS_DIR environment variable)
 
 # Build applications
-
+TODO
 ```
 In this case, we need a script that allows building an application from sources or download artifacts from Github actions or other CI.
 The building option will be useful to run tests "manually" in our testing environment but it requires a proper build environment.
@@ -54,32 +71,52 @@ The downloading artifacts will be good to connect testing with the CI process.
 
 # Flash binaries to device
 
+The board flashing step uses the mbed-flasher tool. It is integrated with functional tests as a PyTest fixture.
+During the creation device, the allocation process checks if we want to flash a board and execute the mbed-flasher function.
+
+You should use the --binaries argument to flash the board. The format is platform:binary_path. 
+
+For example:
 ```
-In order to flash images to the device. the best choice will be to use mbed-flasher tool. 
-Ready-to-use Python application which can be easy integrated with Python test suite. 
-We have to check if all CHIP mbed targets are supported by mbed-flasher.
+pytest --binaries=CY8CPROTO_062_4343W::binaries/CY8CPROTO_062_4343W/chip-mbed-shell-example simple_test.py
 ```
 
-# Functional tests
+# Tests configuration
 
-## Configuration
+Mbed functional tests can be configured by PyTest command line arguments. Every test call may contain a specific test configuration.
+The list of supported parameters:
 
-```
-At this point, we need to check what Mbed application and on what target will be tested. 
-Then we need to prepare the proper configuration settings for this case (i.e configuration file) and choose the proper tests to run. 
-For example, we want to test shell example application on CY8CPROTO_062_4343W so we need to :
-* build or download the proper binary file
-* flash image to a proper board (set correct flashing parameters)
-* choose appropriate tests for shell example application i.e network connecting test
-```
+**[Common]**
 
-## Running the tests
+* _platforms_ - list of platforms that can be used to run the tests. Platforms are separated by a comma
+* _binaries_ - platform and associated binary in the form platform:binary. Multiple values are separated by a comma
+* _serial_inter_byte_delay_ - time in second between two bytes sent on the serial line (accepts floats), default=None
+* _serial_baudrate_ - baudrate of the serial port used, default=115200
 
-```
-Run pytest with the appropriate test cases list
-```
+**[Test specific]**
+* _network_ - WiFi network credentials to which we want to connect device. Format network_ssid:network_password
+* _echo_server_ - address and port of echo server. Format server_ip:server_port
+* _chip_tools_dir_ - path to CHIP tools directory
+
+# Test run
+
+To run Mbed functional tests execute the pytest command with the arguments mentioned above. For example:
+
+`pytest -rAv --platforms=CY8CPROTO_062_4343W --network=$AP_SSID:$AP_PASSWORD ...`
+
+The Mbed functional cases are divided into separate directory depends on the testing CHIP application:
+1. shell - CHIP MBed shell example for testing base functionalities such as date, network, socket, BLE, servers
+1. lock-app - CHIP Mbed lock-app for testing WiFi provisioning and execute ZCL command by CHIP device 
+ 
+For more details on how to run tests using PyTest see: [PyTest doc](https://docs.pytest.org/en/6.2.x/usage.html)
+
+Several Pytest markers have been added to run a specific set of tests:
+* smoketest - base communication and running device tests
+* networktest - networking tests specific
+* bletest - BLE tests specific 
 
 ## Tests results
+TODO
 ```
 We can appropriately configure the pytTest output to provide a readable result that can be also saved to the file. 
 Then it could be analyzed by some scripts to extract the desired information.
