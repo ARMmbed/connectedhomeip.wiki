@@ -74,13 +74,18 @@ To add the new MBed device you should:
 
 That's all. The new device is ready for testing.
 
-# Build applications
-TODO
-```
-In this case, we need a script that allows building an application from sources or download artifacts from Github actions or other CI.
+# Prepare binaries
+
+Binary image preparation is an independent process from functional testing. Pytest scripts need the build application images.
+
+There are two ways to get a binary file:
+* building an application from sources (on the host machine or testing platform directly)
+* download artifacts from CI (Github actions in our case)
+
 The building option will be useful to run tests "manually" in our testing environment but it requires a proper build environment.
+
 The downloading artifacts will be good to connect testing with the CI process.
-```
+
 
 # Flash binaries to device
 
