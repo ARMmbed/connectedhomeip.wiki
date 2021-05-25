@@ -142,6 +142,28 @@ For example:
 pytest -rAv simple_test.py
 ```
 
+Output:
+```
+=================================================================================================================== short test summary info ====================================================================================================================
+PASSED CHIP/src/test_driver/mbed-functional/shell/test_base64.py::test_base64_encode_decode
+PASSED CHIP/src/test_driver/mbed-functional/shell/test_btp.py::test_btp_device_visiable
+PASSED CHIP/src/test_driver/mbed-functional/shell/test_btp.py::test_btp_adv_check
+PASSED CHIP/src/test_driver/mbed-functional/shell/test_date.py::test_date_set_date
+PASSED CHIP/src/test_driver/mbed-functional/shell/test_device.py::test_device_status_check
+PASSED CHIP/src/test_driver/mbed-functional/shell/test_device.py::test_device_sta_check
+PASSED CHIP/src/test_driver/mbed-functional/shell/test_device.py::test_device_internet_connection_check
+PASSED CHIP/src/test_driver/mbed-functional/shell/test_misc.py::test_echo_check
+PASSED CHIP/src/test_driver/mbed-functional/shell/test_misc.py::test_log_check
+PASSED CHIP/src/test_driver/mbed-functional/shell/test_misc.py::test_rand_check
+PASSED CHIP/src/test_driver/mbed-functional/shell/test_network.py::test_network_interface_check
+PASSED CHIP/src/test_driver/mbed-functional/shell/test_network.py::test_network_interface_address_check
+PASSED CHIP/src/test_driver/mbed-functional/shell/test_socket.py::test_socket_client_echo
+FAILED CHIP/src/test_driver/mbed-functional/shell/test_device.py::test_device_connection_check - AssertionError: assert 'true' == 'false'
+FAILED CHIP/src/test_driver/mbed-functional/shell/test_server.py::test_server_udp - FileNotFoundError: [Errno 2] No such file or directory: './chip-echo-requester'
+FAILED CHIP/src/test_driver/mbed-functional/shell/test_socket.py::test_socket_example_check - AssertionError: DUT: Didn't find Done in 10 s
+===================================================================================================== 3 failed, 13 passed, 7 warnings in 209.71s (0:03:29) =====================================================================================================
+```
+
 There is also an option to save test results to HTML file. Adding `--html=<file_name.html>` arguments to Pytest cause that all test results are saved to HTML file and can be open in your browser.  
 
 For example:
