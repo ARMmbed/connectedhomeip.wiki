@@ -120,7 +120,7 @@ The list of supported parameters:
 
 To run Mbed functional tests execute the pytest command with the arguments mentioned above. For example:
 
-`pytest -rAv --platforms=CY8CPROTO_062_4343W --network=$AP_SSID:$AP_PASSWORD ...`
+`pytest --platforms=CY8CPROTO_062_4343W --network=$AP_SSID:$AP_PASSWORD ...`
 
 The Mbed functional cases are divided into separate directory depends on the testing CHIP application:
 1. shell - CHIP MBed shell example for testing base functionalities such as date, network, socket, BLE, servers
@@ -134,8 +134,17 @@ Several Pytest markers have been added to run a specific set of tests:
 * bletest - BLE tests specific 
 
 ## Tests results
-TODO
+
+Adding `-rAv` arguments to Pytest cause that short tests summary is on the output.
+
+For example:
 ```
-We can appropriately configure the pytTest output to provide a readable result that can be also saved to the file. 
-Then it could be analyzed by some scripts to extract the desired information.
+pytest -rAv simple_test.py
+```
+
+There is also an option to save test results to HTML file. Adding `--html=<file_name.html>` arguments to Pytest cause that all test results are saved to HTML file and can be open in your browser.  
+
+For example:
+```
+pytest --html=result.html simple_test.py
 ```
